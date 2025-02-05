@@ -40,11 +40,21 @@ jobs:
         command: gradle test --tests UITests
         timeout: 5
         max-score: 1
+    - name: SortingTests
+      id: sortingtests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: SortingTests
+        setup-command: ''
+        command: gradle test --tests SortingTests
+        timeout: 5
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         NODETESTS_RESULTS: "${{steps.nodetests.outputs.result}}"
         ROUTETESTS_RESULTS: "${{steps.routetests.outputs.result}}"
         UITESTS_RESULTS: "${{steps.uitests.outputs.result}}"
+        SORTINGTESTS_RESULTS: "${{steps.sortingtests.outputs.result}}"
       with:
-        runners: nodetests,routetests,uitests
+        runners: nodetests,routetests,uitests,sortingtests
