@@ -22,9 +22,19 @@ jobs:
         command: gradle test --tests NodeTests
         timeout: 5
         max-score: 1
+    - name: RouteTests
+      id: routetests
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: RouteTests
+        setup-command: ''
+        command: gradle test --tests RouteTests
+        timeout: 5
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         NODETESTS_RESULTS: "${{steps.nodetests.outputs.result}}"
+        ROUTETESTS_RESULTS: "${{steps.routetests.outputs.result}}"
       with:
-        runners: nodetests
+        runners: nodetests,routetests
