@@ -2,12 +2,12 @@ package org.example;
 
 import java.util.*;
 
-public class Utils{
+public class Utils {
 
     /**
      * Metod för att beräkna distansen mellan två geografiska koordinater
      */
-    public static double getDistance( double lat1, double lon1, double lat2, double lon2) {
+    public static double getDistance(double lat1, double lon1, double lat2, double lon2) {
 
         // Konvertera grader till radians
         lat1 = lat1 * Math.PI / 180.0;
@@ -21,40 +21,36 @@ public class Utils{
         double a = Math.pow(Math.sin(dlat / 2), 2)
                 + Math.cos(lat1)
                 * Math.cos(lat2)
-                * Math.pow(Math.sin(dlon / 2),2);
+                * Math.pow(Math.sin(dlon / 2), 2);
         double c = 2 * Math.asin(Math.sqrt(a));
 
         // Jordens radie i km
         double r = 6371;
         // returnera resultatet i km
-        return(c * r);
+        return (c * r);
 
     }
 
-    public static String listNodesAndLinks(ArrayList<GraphData.Node> nodes) {
+    public static String listNodesAndLinks(ArrayList<Node> nodes) {
         String ret = "";
-
-
-        for (GraphData.Node node : nodes) {
+        for (Node node : nodes) {
             ret += "[" + node.getKey() + "] " + node.getName().trim() + " ";
-            String neighbors="";
-            for (GraphData.Node neighbor : node.getNeighbors()) {
+            String neighbors = "";
+            for (Node neighbor : node.getNeighbors()) {
                 neighbors += "[" + neighbor.getKey() + "] ";
             }
-
             ret += neighbors + "\n";
         }
-
         return ret;
     }
 
-    public static GraphData.Node getNodeByKey(ArrayList<GraphData.Node> nodes, String key) {
-        for (GraphData.Node node : nodes) {
-            if (node.getKey().equalsIgnoreCase(key)) { // Case-insensitive matching
+    public static Node getNodeByKey(ArrayList<Node> nodes, String key) {
+        for (Node node : nodes) {
+            if (node.getKey().equalsIgnoreCase(key)) {
                 return node;
             }
         }
-        return null; // Return null if no match found
+        return null;
     }
 
 

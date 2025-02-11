@@ -18,7 +18,7 @@ import static org.example.UI.printNodesAndLinks;
 public class Main {
 	public static void main(String[] args) {
 
-		ArrayList<GraphData.Node> nodes = GraphData.createGraph();
+		ArrayList<Node> nodes = GraphData.createGraph();
 		printNodesAndLinks(nodes);
 
        UI.startDistanceMeasurement(nodes);
