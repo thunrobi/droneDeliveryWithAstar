@@ -2,7 +2,7 @@ package org.example;
 
 import java.util.*;
 
-public class Utils {
+public class Utils{
 
     /**
      * Metod för att beräkna distansen mellan två geografiska koordinater
@@ -29,6 +29,32 @@ public class Utils {
         // returnera resultatet i km
         return(c * r);
 
+    }
+
+    public static String listNodesAndLinks(ArrayList<GraphData.Node> nodes) {
+        String ret = "";
+
+
+        for (GraphData.Node node : nodes) {
+            ret += "[" + node.getKey() + "] " + node.getName().trim() + " ";
+            String neighbors="";
+            for (GraphData.Node neighbor : node.getNeighbors()) {
+                neighbors += "[" + neighbor.getKey() + "] ";
+            }
+
+            ret += neighbors + "\n";
+        }
+
+        return ret;
+    }
+
+    public static GraphData.Node getNodeByKey(ArrayList<GraphData.Node> nodes, String key) {
+        for (GraphData.Node node : nodes) {
+            if (node.getKey().equalsIgnoreCase(key)) { // Case-insensitive matching
+                return node;
+            }
+        }
+        return null; // Return null if no match found
     }
 
 

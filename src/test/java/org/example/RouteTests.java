@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class RouteTests {
     @Test
     void routeTestArcaHank() {
-        ArrayList<Node> g = GraphData.createGraph();
-        ArrayList<Node> r = (new Route(g.get(2), g.get(10))).aStar();
+        ArrayList<GraphData.Node> g = GraphData.createGraph();
+        ArrayList<GraphData.Node> r = (new Route(g.get(2), g.get(10))).aStar();
         // Correct amount of stops
         assertEquals(6, r.size());
 
@@ -21,8 +21,8 @@ class RouteTests {
 
     @Test
     void routeTestRichBole() {
-        ArrayList<Node> g = GraphData.createGraph();
-        ArrayList<Node> r = (new Route(g.get(11), g.get(1))).aStar();
+        ArrayList<GraphData.Node> g = GraphData.createGraph();
+        ArrayList<GraphData.Node> r = (new Route(g.get(11), g.get(1))).aStar();
 
         // Correct amount of stops
         assertEquals(5, r.size());
