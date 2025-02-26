@@ -10,6 +10,7 @@ public class Node {
     double f;
     double g;
     ArrayList<Node> neighbors;
+    public Node previous;
 
     public Node(String name, Double latitude, Double longtitude) {
         this.name = name;
@@ -18,7 +19,10 @@ public class Node {
         this.f = 0.0;
         this.g = Double.POSITIVE_INFINITY;
         this.neighbors = new ArrayList<>();
+        this.previous=null;
     }
+
+
 
     public double calculateH(Node endNode){
         return Utils.getDistance(this.getLatitude(),this.getLongtitude(),endNode.getLatitude(),endNode.getLongtitude());

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 
-public class UI {
+public class UI{
         public static void printNodesAndLinks(ArrayList<Node> nodes) {
             System.out.print(Utils.listNodesAndLinks(nodes));
         }
@@ -31,9 +31,16 @@ public class UI {
 
         double distance = startNode.calculateH(endNode);
         System.out.printf("Geografiskt avstånd: %.2f km\n", distance);
+
+            Route route= new Route(startNode, endNode);
+            ArrayList<Node> bestRoute = route.aStar();
+            System.out.println("Den kortaste rutten:");
+        for (Node node : bestRoute) {
+            System.out.println("Nod: (" + node.getKey() + ")");
+        }
     }
 
-
-
-
 }
+
+
+
