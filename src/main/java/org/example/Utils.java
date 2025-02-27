@@ -1,18 +1,7 @@
 package org.example;
-
 import java.util.*;
 
 public class Utils {
-
-
-    public ArrayList<Node> values;
-
-    public Utils(ArrayList<Node> values) {
-        this.values = new ArrayList<>(values);
-    }
-    public Utils() {
-        this.values = new ArrayList<>();
-    }
     /**
      * Metod för att beräkna distansen mellan två geografiska koordinater
      */
@@ -94,10 +83,5 @@ public class Utils {
         return sortedList;
     }
 
-
-    @Override
-    public String toString() {
-        return values.toString();
-    }
 
 }
