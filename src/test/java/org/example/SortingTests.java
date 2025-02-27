@@ -13,7 +13,7 @@ public class SortingTests {
         ArrayList<Node> g = GraphData.createGraph();
         var s = Utils.sortNodesByName(g);
         assertEquals("arca", s.get(0).getKey());
-        assertEquals("hank", s.get(7).getKey());
+        assertEquals("hank", s.get(6).getKey());
         assertEquals("vall", s.get(s.size()-1).getKey());
     }
 

@@ -12,6 +12,7 @@ public class Node {
     ArrayList<Node> neighbors;
     public Node previous;
 
+
     public Node(String name, Double latitude, Double longtitude) {
         this.name = name;
         this.latitude = latitude;
@@ -20,12 +21,20 @@ public class Node {
         this.g = Double.POSITIVE_INFINITY;
         this.neighbors = new ArrayList<>();
         this.previous=null;
+
     }
 
 
 
     public double calculateH(Node endNode){
-        return Utils.getDistance(this.getLatitude(),this.getLongtitude(),endNode.getLatitude(),endNode.getLongtitude());
+        return Utils.getDistance(this.getLatitude(),this.getLongitude(),endNode.getLatitude(),endNode.getLongitude());
+    }
+
+    public double distanceToPrevious() {
+        if (previous == null) {
+            return 0.0;
+        }
+        return Utils.getDistance(this.getLatitude(), this.getLongitude(), previous.getLatitude(), previous.getLongitude());
     }
 
     public void addNeighbor(Node neighbor) {
@@ -51,7 +60,7 @@ public class Node {
     }
 
 
-    public double getLongtitude() {
+    public double getLongitude() {
         return longtitude;
     }
 
@@ -59,9 +68,6 @@ public class Node {
         return neighbors;
     }
 
-    public void setNeighbors(ArrayList<Node> neighbors) {
-        this.neighbors = neighbors;
-    }
 
     @Override
     public String toString() {

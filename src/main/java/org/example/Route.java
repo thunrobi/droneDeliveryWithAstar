@@ -20,7 +20,7 @@ public class Route extends Utils {
         Set<Node> openNodes = new HashSet<>();
         openNodes.add(start);
         start.g = 0;
-        start.f = start.g + getDistance(start.getLatitude(), start.getLongtitude(), goal.getLatitude(), goal.getLongtitude());
+        start.f = start.g + getDistance(start.getLatitude(), start.getLongitude(), goal.getLatitude(), goal.getLongitude());
 
         while (!openNodes.isEmpty()) {
             Node current = null;
@@ -41,12 +41,12 @@ public class Route extends Utils {
             openNodes.remove(current);
 
             for (Node neighbor : current.getNeighbors()) {
-                double checkG = current.g + getDistance(current.getLatitude(), current.getLongtitude(), neighbor.getLatitude(), neighbor.getLongtitude());
+                double checkG = current.g + getDistance(current.getLatitude(), current.getLongitude(), neighbor.getLatitude(), neighbor.getLongitude());
 
                 if (checkG < neighbor.g) {
                     neighbor.previous = current;
                     neighbor.g = checkG;
-                    neighbor.f = neighbor.g + getDistance(neighbor.getLatitude(), neighbor.getLongtitude(), goal.getLatitude(), goal.getLongtitude());
+                    neighbor.f = neighbor.g + getDistance(neighbor.getLatitude(), neighbor.getLongitude(), goal.getLatitude(), goal.getLongitude());
                     if (!openNodes.contains(neighbor)) {
                         openNodes.add(neighbor);
                     }
