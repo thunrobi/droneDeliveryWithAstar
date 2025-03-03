@@ -52,36 +52,36 @@ public class Utils {
     }
 
 
-    // Bubblesort från lektionerna
+// Insertionsort från lektionen.
+
     public static ArrayList<Node> sortNodesByName(ArrayList<Node> nodes) {
         ArrayList<Node> sortedList = new ArrayList<>(nodes);
-
-        for (int i = 0; i < sortedList.size() - 1; i++) {
-            for (int j = 0; j < sortedList.size() - i - 1; j++) {
-                if (sortedList.get(j).getKey().compareTo(sortedList.get(j + 1).getKey()) > 0) {
-                    Node temp = sortedList.get(j);
-                    sortedList.set(j, sortedList.get(j + 1));
-                    sortedList.set(j + 1, temp);
-                }
+        for (int i = 1; i < sortedList.size(); i++) {
+            Node current = sortedList.get(i);
+            int j = i - 1;
+            while (j >= 0 && sortedList.get(j).getKey().compareTo(current.getKey()) > 0) {
+                sortedList.set(j + 1, sortedList.get(j));
+                j--;
             }
+            sortedList.set(j + 1, current);
         }
         return sortedList;
     }
+
+// Insertionsort från lektionen.
 
     public static ArrayList<Node> sortNodesByLat(ArrayList<Node> nodes) {
         ArrayList<Node> sortedList = new ArrayList<>(nodes);
-
-        for (int i = 0; i < sortedList.size() - 1; i++) {
-            for (int j = 0; j < sortedList.size() - i - 1; j++) {
-                if (sortedList.get(j).getLatitude() < sortedList.get(j + 1).getLatitude()) {
-                    Node temp = sortedList.get(j);
-                    sortedList.set(j, sortedList.get(j + 1));
-                    sortedList.set(j + 1, temp);
-                }
+        for (int i = 1; i < sortedList.size(); i++) {
+            Node current = sortedList.get(i);
+            int j = i - 1;
+            while (j >= 0 && sortedList.get(j).getLatitude() < current.getLatitude()) {
+                sortedList.set(j + 1, sortedList.get(j));
+                j--;
             }
+            sortedList.set(j + 1, current);
         }
         return sortedList;
     }
-
 
 }

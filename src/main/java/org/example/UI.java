@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 public class UI {
 
-
     public static void printNodesAndLinks(ArrayList<Node> nodes) {
 
 
@@ -26,6 +25,7 @@ public class UI {
             System.out.println(Utils.listNodesAndLinks(sortedNodes));
         }
     }
+
 
     public static void startDistanceMeasurement(ArrayList<Node> nodes) {
         Scanner scanner = new Scanner(System.in);
